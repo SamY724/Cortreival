@@ -1,7 +1,7 @@
 package main
 
-import "fmt"
+import "github.com/SamY724/Cortreival/cmd"
 
 func main() {
-	fmt.Println("Coming soon!")
+	cmd.Execute()
 }
