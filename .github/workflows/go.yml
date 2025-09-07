@@ -24,6 +24,6 @@ jobs:
     - name: Build
       run: go build -v ./...
     - name: Format
-      run: go fmt -v ./
+      run: go fmt .
     - name: Test
       run: go test -v ./...
