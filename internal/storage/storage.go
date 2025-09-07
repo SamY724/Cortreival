@@ -6,7 +6,6 @@
 package storage
 
 import (
-	"os"
 	"time"
 )
 

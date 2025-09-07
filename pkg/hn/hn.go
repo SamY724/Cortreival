@@ -23,15 +23,35 @@ type Article struct {
 
 func ScrapeHN(criteria Criteria) ([]Article, error) {
 
-	var article_collector = colly.NewCollector(
+	var articleCollector = colly.NewCollector(
 		colly.AllowedDomains("https://news.ycombinator.com/newest"),
 	)
 
 	var logger = logging.GetLogger()
 
-	article_collector.OnRequest(func(r *colly.Request) {
-		logger.info("Visiting %s", r.URL.String())
+	var matchedArticles []Article
+
+	articleCollector.OnRequest(func(r *colly.Request) {
+		logger.Info("Visiting %s", r.URL.String())
 	})
 
-	return nil, fmt.Errorf("not implemented yet - your turn to implement this!")
+	// Criteria keyword matching
+	articleCollector.OnHTML(criteria.Keyword, func(e *colly.HTMLElement) {
+		logger.Info("Matched %s for keyword {}", e.Text, criteria.Keyword)
+		matchedArticle := Article{
+			Title: e.Attr("href"),
+			URL:   e.ChildAttr("a", "href"),
+			Score: 0,
+		}
+
+		// add matched article to list
+		matchedArticles = append(matchedArticles, matchedArticle)
+	})
+
+	articleCollector.OnScraped(func(r *colly.Response) {
+		logger.Info("Scraping complete for {}", criteria.Keyword)
+		logger.Info("Sending formatted results to: {}", 1)
+	})
+
+	return matchedArticles, fmt.Errorf("not implemented yet - your turn to implement this")
 }
