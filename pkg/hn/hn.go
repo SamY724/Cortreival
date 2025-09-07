@@ -32,7 +32,7 @@ func ScrapeHN(criteria Criteria) ([]Article, error) {
 	var matchedArticles []Article
 
 	articleCollector.OnRequest(func(r *colly.Request) {
-		logger.Info("Visiting %s", r.URL.String())
+		logger.Info("Visiting URL", "URL", r.URL.String())
 	})
 
 	// Criteria keyword matching
@@ -49,8 +49,8 @@ func ScrapeHN(criteria Criteria) ([]Article, error) {
 	})
 
 	articleCollector.OnScraped(func(r *colly.Response) {
-		logger.Info("Scraping complete for {}", criteria.Keyword)
-		logger.Info("Sending formatted results to: {}", 1)
+		logger.Info("Scraping complete", "keyword", criteria.Keyword)
+		logger.Info("Sending formatted results")
 	})
 
 	return matchedArticles, fmt.Errorf("not implemented yet - your turn to implement this")
